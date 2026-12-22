@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap IT Polska 2026 → 2028</title>
+<style>
+:root{
+  --bg:#0b0c0f;
+  --panel:#12141a;
+  --panel2:#171a21;
+  --text:#f4f6fb;
+  --muted:#a7adbb;
+  --line:#282d38;
+  --accent:#78a7ff;
+  --accent2:#77e0bc;
+  --warn:#ffd47a;
+  --danger:#ff8b8b;
+  --shadow:0 18px 60px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1000px 480px at 18% -10%, rgba(120,167,255,.16), transparent 55%),
+    radial-gradient(900px 420px at 85% 5%, rgba(119,224,188,.10), transparent 52%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+  line-height:1.55;
+}
+a{color:#a9c7ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 90px}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(18px);
+  background:rgba(11,12,15,.78);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.topinner{max-width:1180px;margin:auto;padding:11px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;letter-spacing:.2px}
+.nav{display:flex;gap:14px;flex-wrap:wrap}
+.nav a{font-size:13px;color:var(--muted)}
+.hero{padding:52px 0 24px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);font-weight:700}
+h1{font-size:clamp(38px,7vw,76px);line-height:.98;margin:12px 0 18px;letter-spacing:-.045em}
+.lead{font-size:clamp(17px,2vw,21px);color:#cbd1dd;max-width:820px}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 0}
+.badge{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:999px;padding:7px 10px;font-size:13px;color:#dfe4ee}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.018));
+  border:1px solid var(--line);
+  border-radius:20px;padding:20px;box-shadow:var(--shadow);
+}
+.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
+@media(max-width:860px){.span4,.span6,.span8{grid-column:span 12}.nav{display:none}}
+.kpi{font-size:34px;font-weight:750;letter-spacing:-.03em}
+.small{font-size:13px;color:var(--muted)}
+.section{padding-top:48px}
+.section h2{font-size:30px;letter-spacing:-.025em;margin:0 0 8px}
+.sectionintro{color:var(--muted);max-width:820px;margin-bottom:20px}
+.progressbox{display:flex;gap:16px;align-items:center}
+.ring{
+  width:74px;height:74px;border-radius:50%;
+  background:conic-gradient(var(--accent2) 0deg, #222631 0);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.ring:after{content:"";width:58px;height:58px;border-radius:50%;background:var(--panel)}
+.ringtext{position:absolute;font-weight:800}
+.progresswrap{position:relative}
+.bar{height:9px;border-radius:999px;background:#232833;overflow:hidden;margin-top:10px}
+.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.phase{margin-top:18px}
+.phasehead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}
+.phase h3{font-size:23px;margin:0 0 4px}
+.time{white-space:nowrap;font-size:13px;color:#dbe2ef;background:#202531;border:1px solid #303746;border-radius:999px;padding:6px 9px}
+.phasegrid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:800px){.phasegrid{grid-template-columns:1fr}}
+.group h4{margin:0 0 8px;font-size:14px;color:#dfe5ef;text-transform:uppercase;letter-spacing:.08em}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.checkitem{display:flex;gap:9px;align-items:flex-start;color:#d8dde7}
+.checkitem input{margin-top:5px;accent-color:var(--accent2)}
+.checkitem.done span{text-decoration:line-through;color:#707889}
+.dod{
+  margin-top:14px;border-left:3px solid var(--accent2);
+  background:rgba(119,224,188,.055);
+  padding:11px 13px;border-radius:0 12px 12px 0;color:#dfeee8;font-size:14px
+}
+.project{
+  border:1px solid #333946;background:#11141a;border-radius:14px;padding:13px;margin-top:11px
+}
+.project b{display:block;margin-bottom:4px}
+.resource{display:block;padding:10px 11px;border:1px solid #2c3340;background:#141820;border-radius:12px;margin:8px 0}
+.resource span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.callout{
+  border:1px solid rgba(120,167,255,.35);
+  background:rgba(120,167,255,.075);border-radius:16px;padding:16px;color:#dfe9ff
+}
+.warn{
+  border:1px solid rgba(255,212,122,.28);
+  background:rgba(255,212,122,.06);border-radius:16px;padding:16px;color:#f2e6c8
+}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#9da5b4}
+td{font-size:14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#1d222c;padding:2px 5px;border-radius:6px}
+.pill{display:inline-block;padding:4px 7px;border-radius:999px;background:#202631;border:1px solid #303743;font-size:12px;margin:2px 3px 2px 0}
+.priority1{color:#bff5df}.priority2{color:#cfe0ff}.priority3{color:#eadfbf}
+.timeline{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start}
+@media(max-width:620px){.trow{grid-template-columns:1fr}.topinner{padding-inline:14px}.wrap{padding-inline:14px}}
+.tmonth{font-weight:700;color:#dfe5ef}
+.tcontent{color:#c5cbd7}
+.footer{margin-top:58px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+button{
+  color:var(--text);background:#1a1f28;border:1px solid #303744;border-radius:10px;padding:8px 11px;cursor:pointer
+}
+button:hover{background:#222936}
+.note{font-size:13px;color:var(--muted)}
+kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#222733;border:1px solid #343b48;border-bottom-width:2px;padding:2px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topinner">
+    <div class="brand">Roadmap IT Polska · 2026 → 2028</div>
+    <div class="nav">
+      <a href="#cel">Cel</a>
+      <a href="#plan">24 miesiące</a>
+      <a href="#system">Jak się uczyć</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#praca">Praca</a>
+      <a href="#zasoby">Źródła</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Backend + Cloud / DevOps</div>
+    <h1>Plan nauki pod pracę w Polsce za 2 lata.</h1>
+    <p class="lead">
+      Roadmap nastawiony na praktykę: Python, SQL/PostgreSQL, FastAPI, Linux, Git, Docker,
+      CI/CD, Azure, Terraform, Kubernetes oraz TypeScript/React jako dodatkowy atut.
+      Nie chodzi o „zaliczanie kursów”, tylko o dojście do poziomu, na którym potrafisz
+      samodzielnie zbudować, przetestować, wdrożyć i utrzymać aplikację.
+    </p>
+    <div class="badges">
+      <span class="badge">Python</span><span class="badge">SQL / PostgreSQL</span>
+      <span class="badge">FastAPI</span><span class="badge">Git</span>
+      <span class="badge">Linux</span><span class="badge">Docker</span>
+      <span class="badge">GitHub Actions</span><span class="badge">Azure</span>
+      <span class="badge">Terraform</span><span class="badge">Kubernetes</span>
+      <span class="badge">TypeScript</span><span class="badge">React</span>
+    </div>
+  </section>
+
+  <section id="cel" class="grid">
+    <div class="card span4">
+      <div class="small">Główny cel</div>
+      <div class="kpi">Backend + Cloud</div>
+      <p class="small">Profil, który pozwala aplikować do większej liczby ról niż sam frontend lub sam sysadmin.</p>
+    </div>
+    <div class="card span4">
+      <div class="small">Tempo</div>
+      <div class="kpi">7–10 h / tydz.</div>
+      <p class="small">Wystarczy, jeśli trzymasz regularność przez 24 miesiące i większość czasu spędzasz na praktyce.</p>
+    </div>
+    <div class="card span4">
+      <div class="small">Rezultat</div>
+      <div class="kpi">2–3 projekty</div>
+      <p class="small">Lepiej dwa dobre projekty produkcyjne niż piętnaście tutorialowych aplikacji.</p>
+    </div>
+
+    <div class="card span8">
+      <h3 style="margin-top:0">Docelowe role</h3>
+      <p>
+        <span class="pill">Junior Backend Developer</span>
+        <span class="pill">Python Developer</span>
+        <span class="pill">Cloud Engineer</span>
+        <span class="pill">Junior DevOps Engineer</span>
+        <span class="pill">Automation Engineer</span>
+        <span class="pill">Application Support Engineer</span>
+        <span class="pill">Junior SRE</span>
+        <span class="pill">Full Stack Developer</span>
+      </p>
+      <div class="callout">
+        <b>Strategia:</b> ucz się Pythona jak programista, Linuxa i chmury jak operator,
+        a całego procesu wdrożeniowego jak DevOps. To daje Ci profil „potrafię napisać usługę
+        i umiem ją uruchomić w realnym środowisku”.
+      </div>
+    </div>
+    <div class="card span4">
+      <div class="small">Twój postęp</div>
+      <div class="progressbox">
+        <div class="progresswrap">
+          <div class="ring" id="ring"></div>
+          <div class="ringtext" id="ringText" style="inset:0;display:grid;place-items:center">0%</div>
+        </div>
+        <div style="flex:1">
+          <div><b id="doneCount">0</b> / <span id="allCount">0</span> kroków</div>
+          <div class="bar"><span id="mainBar"></span></div>
+          <div class="small" style="margin-top:7px">Postęp zapisuje się lokalnie w tej przeglądarce.</div>
+        </div>
+      </div>
+      <button id="resetBtn" style="margin-top:14px">Wyzeruj postęp</button>
+    </div>
+  </section>
+
+  <section id="plan" class="section">
+    <h2>Roadmap 24 miesiące</h2>
+    <p class="sectionintro">
+      Miesiące są orientacyjne. Jeśli coś już umiesz, przejdź szybciej. Nie przechodź dalej tylko dlatego,
+      że „minęły trzy miesiące” — używaj kryteriów <b>Definition of Done</b>.
+    </p>
+
+    <article class="card phase">
+      <div class="phasehead">
+        <div><div class="eyebrow">Etap 1</div><h3>Python + Git + fundamenty programowania</h3></div>
+        <div class="time">Miesiące 0–3</div>
+      </div>
+      <div class="phasegrid">
+        <div class="group">
+          <h4>Naucz się</h4>
+          <ul class="checklist">
+            <li class="checkitem"><input type="checkbox" data-key="p1-1"><span>Typy danych, zmienne, warunki, pętle, funkcje, comprehensions.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p1-2"><span>Listy, tuple, sety, dict; mutowalność i referencje.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p1-3"><span>Moduły, pakiety, <code>venv</code>, <code>pip</code>, struktura projektu.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p1-4"><span>Wyjątki, pliki, JSON, podstawy HTTP.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p1-5"><span>OOP: klasy, dziedziczenie, kompozycja — bez przesadzania.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p1-6"><span>Type hints, dataclasses, podstawy idiomatycznego Pythona.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p1-7"><span>Git: commit, branch, merge, rebase (podstawy), pull request, konflikty.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p1-8"><span>Terminal: pliki, procesy, zmienne środowiskowe, SSH.</span></li>
+          </ul>
+          <div class="project"><b>Mini‑projekt</b>CLI do zarządzania zadaniami lub inwentarzem. Dane w JSON/SQLite, logowanie błędów, testy podstawowych funkcji, README.</div>
+          <div class="dod"><b>Definition of Done:</b> umiesz napisać program 300–600 linii bez kopiowania tutoriala; rozbijasz kod na moduły, używasz Gita i potrafisz wytłumaczyć swoje decyzje.</div>
+        </div>
+        <div class="group">
+          <h4>Ucz się tutaj</h4>
+          <a class="resource" href="https://docs.python.org/3/tutorial/" target="_blank">Python — oficjalny tutorial<span>Podstawa. Czytaj równolegle z pisaniem kodu.</span></a>
+          <a class="resource" href="https://exercism.org/tracks/python" target="_blank">Exercism — Python<span>Krótkie zadania i praktyka idiomatycznego kodu.</span></a>
+          <a class="resource" href="https://git-scm.com/book/en/v2" target="_blank">Pro Git<span>Rozdziały 1–3 na start; reszta jako referencja.</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card phase">
+      <div class="phasehead">
+        <div><div class="eyebrow">Etap 2</div><h3>SQL + PostgreSQL + projektowanie danych</h3></div>
+        <div class="time">Miesiące 3–6</div>
+      </div>
+      <div class="phasegrid">
+        <div class="group">
+          <h4>Naucz się</h4>
+          <ul class="checklist">
+            <li class="checkitem"><input type="checkbox" data-key="p2-1"><span>SELECT, WHERE, ORDER BY, GROUP BY, HAVING.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p2-2"><span>INNER/LEFT JOIN, podzapytania, CTE.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p2-3"><span>INSERT/UPDATE/DELETE, transakcje i ACID.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p2-4"><span>Klucze główne/obce, constraints, normalizacja.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p2-5"><span>Indeksy i podstawy <code>EXPLAIN</code>.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p2-6"><span>PostgreSQL: role, permissions, backup/restore na poziomie podstawowym.</span></li>
+          </ul>
+          <div class="project"><b>Mini‑projekt</b>Baza helpdesku / asset management: użytkownicy, urządzenia, tickety, komentarze, role. Napisz minimum 15 sensownych zapytań i kilka raportów.</div>
+          <div class="dod"><b>Definition of Done:</b> projektujesz relacje bez „jednej wielkiej tabeli”, piszesz JOIN-y z pamięci i potrafisz wyjaśnić, po co istnieje indeks i transakcja.</div>
+        </div>
+        <div class="group">
+          <h4>Ucz się tutaj</h4>
+          <a class="resource" href="https://sqlbolt.com/" target="_blank">SQLBolt<span>Szybkie interaktywne ćwiczenia — świetne na pierwsze 1–2 tygodnie.</span></a>
+          <a class="resource" href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank">PostgreSQL Tutorial<span>Oficjalne wprowadzenie do relacyjnych baz i SQL.</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card phase">
+      <div class="phasehead">
+        <div><div class="eyebrow">Etap 3</div><h3>Backend: FastAPI, REST, auth i testy</h3></div>
+        <div class="time">Miesiące 6–9</div>
+      </div>
+      <div class="phasegrid">
+        <div class="group">
+          <h4>Naucz się</h4>
+          <ul class="checklist">
+            <li class="checkitem"><input type="checkbox" data-key="p3-1"><span>HTTP: metody, status codes, headers, cookies, JSON.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p3-2"><span>REST: resources, pagination, filtering, versioning.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p3-3"><span>FastAPI: routing, dependency injection, validation, OpenAPI.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p3-4"><span>Pydantic i modelowanie danych.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p3-5"><span>ORM (np. SQLAlchemy) + migracje (Alembic).</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p3-6"><span>Auth: hashowanie haseł, JWT/session basics, RBAC.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p3-7"><span>pytest: unit tests, integration tests, fixtures, mocking z umiarem.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p3-8"><span>Logging, konfiguracja, secrets przez env vars.</span></li>
+          </ul>
+          <div class="project"><b>Projekt</b>API do helpdesku / asset management: logowanie, role, tickety, komentarze, wyszukiwanie, paginacja, testy, Swagger/OpenAPI.</div>
+          <div class="dod"><b>Definition of Done:</b> API działa od pustej bazy do pełnego scenariusza użytkownika; ma migracje, testy i sensowne błędy. Potrafisz użyć curl/Postmana bez patrzenia w tutorial.</div>
+        </div>
+        <div class="group">
+          <h4>Ucz się tutaj</h4>
+          <a class="resource" href="https://fastapi.tiangolo.com/tutorial/" target="_blank">FastAPI — oficjalny tutorial<span>Przechodź sekcja po sekcji i wdrażaj to w swoim projekcie.</span></a>
+          <a class="resource" href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank">pytest — Getting Started<span>Testuj od początku, nie „kiedy projekt będzie gotowy”.</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card phase">
+      <div class="phasehead">
+        <div><div class="eyebrow">Etap 4</div><h3>Linux + Docker + reverse proxy</h3></div>
+        <div class="time">Miesiące 9–12</div>
+      </div>
+      <div class="phasegrid">
+        <div class="group">
+          <h4>Naucz się</h4>
+          <ul class="checklist">
+            <li class="checkitem"><input type="checkbox" data-key="p4-1"><span>Linux: systemd, journalctl, permissions, users/groups, networking, SSH.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p4-2"><span>Docker images, containers, volumes, networks.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p4-3"><span>Dockerfile: warstwy, cache, multi-stage builds, non-root user.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p4-4"><span>Docker Compose: aplikacja + PostgreSQL + opcjonalnie Redis.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p4-5"><span>Nginx/Caddy: reverse proxy, TLS, podstawy domen/DNS.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p4-6"><span>Podstawy bezpieczeństwa: firewall, secrets, aktualizacje, least privilege.</span></li>
+          </ul>
+          <div class="project"><b>Projekt</b>Uruchom backend + bazę na własnej VM/serwerze. HTTPS, domena/subdomena, backup bazy, healthcheck i logi.</div>
+          <div class="dod"><b>Definition of Done:</b> potrafisz postawić projekt od zera na czystym Linuxie, znaleźć błąd w logach i odtworzyć bazę z backupu.</div>
+        </div>
+        <div class="group">
+          <h4>Ucz się tutaj</h4>
+          <a class="resource" href="https://docs.docker.com/get-started/" target="_blank">Docker — Get Started<span>Najpierw fundamentals, potem Compose i dobre praktyki.</span></a>
+          <a class="resource" href="https://roadmap.sh/linux" target="_blank">roadmap.sh — Linux<span>Używaj jako checklisty, nie jako kursu do „odhaczenia w całości”.</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card phase">
+      <div class="phasehead">
+        <div><div class="eyebrow">Etap 5</div><h3>Azure + CI/CD</h3></div>
+        <div class="time">Miesiące 12–15</div>
+      </div>
+      <div class="phasegrid">
+        <div class="group">
+          <h4>Naucz się</h4>
+          <ul class="checklist">
+            <li class="checkitem"><input type="checkbox" data-key="p5-1"><span>Cloud fundamentals: compute, storage, networking, IAM, regions, koszt.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p5-2"><span>Azure: Resource Groups, VNet, Storage, App Service/Container Apps/VM, Key Vault.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p5-3"><span>Microsoft Entra ID na poziomie potrzebnym aplikacji i infrastruktury.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p5-4"><span>GitHub Actions: lint → test → build image → deploy.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p5-5"><span>Secrets, environments, approvals, artefakty.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p5-6"><span>Monitoring: metryki, logi, alerty; podstawowe SLI/SLO pojęciowo.</span></li>
+          </ul>
+          <div class="project"><b>Projekt</b>Automatyczny deployment backendu do Azure po merge do <code>main</code>. Testy muszą przejść przed wdrożeniem; secrets nie trafiają do repo.</div>
+          <div class="dod"><b>Definition of Done:</b> po zmianie kodu pipeline sam testuje i wdraża aplikację; potrafisz wskazać, gdzie szukać logów i jak cofnąć wadliwe wdrożenie.</div>
+        </div>
+        <div class="group">
+          <h4>Ucz się tutaj</h4>
+          <a class="resource" href="https://learn.microsoft.com/en-us/training/azure/" target="_blank">Microsoft Learn — Azure<span>Darmowe ścieżki. Zacznij od Azure Fundamentals.</span></a>
+          <a class="resource" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" target="_blank">AZ‑900 — zakres wiedzy<span>Certyfikat opcjonalny; materiał jest dobrym szkieletem nauki.</span></a>
+          <a class="resource" href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank">GitHub Actions — Quickstart<span>Potem przerób workflow pod własny projekt.</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card phase">
+      <div class="phasehead">
+        <div><div class="eyebrow">Etap 6</div><h3>Terraform + Kubernetes — bez wchodzenia za głęboko</h3></div>
+        <div class="time">Miesiące 15–18</div>
+      </div>
+      <div class="phasegrid">
+        <div class="group">
+          <h4>Naucz się</h4>
+          <ul class="checklist">
+            <li class="checkitem"><input type="checkbox" data-key="p6-1"><span>Terraform: providers, resources, variables, outputs, state, modules.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p6-2"><span>Remote state i podstawowe zasady pracy zespołowej.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p6-3"><span>Twórz część infrastruktury Azure przez IaC zamiast klikania w portal.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p6-4"><span>Kubernetes: Pod, Deployment, Service, ConfigMap, Secret, Namespace.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p6-5"><span>Probes, requests/limits, rollout/rollback, podstawy Ingress.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p6-6"><span>Debugowanie: logs, describe, events, exec.</span></li>
+          </ul>
+          <div class="project"><b>Projekt</b>Terraform tworzy środowisko dev. Aplikację uruchom lokalnie w Minikube/kind albo lekkim klastrze; wykonaj update i rollback.</div>
+          <div class="dod"><b>Definition of Done:</b> rozumiesz po co istnieją Terraform i Kubernetes i umiesz ich użyć w małym projekcie. Nie musisz jeszcze być administratorem klastra produkcyjnego.</div>
+        </div>
+        <div class="group">
+          <h4>Ucz się tutaj</h4>
+          <a class="resource" href="https://developer.hashicorp.com/terraform/tutorials" target="_blank">Terraform — oficjalne tutoriale<span>Wybierz ścieżkę Azure i rób ćwiczenia praktycznie.</span></a>
+          <a class="resource" href="https://kubernetes.io/docs/tutorials/kubernetes-basics/" target="_blank">Kubernetes Basics<span>Deploy, expose, scale, update i debug.</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card phase">
+      <div class="phasehead">
+        <div><div class="eyebrow">Etap 7</div><h3>TypeScript + React — jako dodatkowy atut</h3></div>
+        <div class="time">Miesiące 18–21</div>
+      </div>
+      <div class="phasegrid">
+        <div class="group">
+          <h4>Naucz się</h4>
+          <ul class="checklist">
+            <li class="checkitem"><input type="checkbox" data-key="p7-1"><span>JavaScript: scope, closures, arrays/objects, async/await, promises, modules.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p7-2"><span>TypeScript: types, interfaces, unions, generics, narrowing.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p7-3"><span>React: components, props, state, effects, forms, routing.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p7-4"><span>Fetch/API client, auth flow, loading/error states.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p7-5"><span>Podstawy testowania UI i dostępności.</span></li>
+          </ul>
+          <div class="project"><b>Projekt</b>Zbuduj webowy panel do API z Etapu 3: dashboard, lista ticketów/assetów, role, logowanie i responsywny interfejs.</div>
+          <div class="dod"><b>Definition of Done:</b> potrafisz sam zrobić interfejs do własnego backendu. Nie musisz konkurować z frontend specialistą — frontend ma uzupełniać Twój profil.</div>
+        </div>
+        <div class="group">
+          <h4>Ucz się tutaj</h4>
+          <a class="resource" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" target="_blank">MDN — JavaScript Guide<span>Najlepsza referencja i solidne podstawy języka.</span></a>
+          <a class="resource" href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank">TypeScript Handbook<span>Przejdź po podstawach po opanowaniu JavaScript.</span></a>
+          <a class="resource" href="https://react.dev/learn" target="_blank">React — Learn<span>Oficjalna, aktualna ścieżka React.</span></a>
+          <a class="resource" href="https://fullstackopen.com/en/" target="_blank">Full Stack Open<span>Darmowy kurs Uniwersytetu Helsińskiego; wybieraj części związane z React/TS/CI/CD.</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card phase">
+      <div class="phasehead">
+        <div><div class="eyebrow">Etap 8</div><h3>Projekt produkcyjny + rekrutacja</h3></div>
+        <div class="time">Miesiące 21–24</div>
+      </div>
+      <div class="phasegrid">
+        <div class="group">
+          <h4>Dowieź projekt</h4>
+          <ul class="checklist">
+            <li class="checkitem"><input type="checkbox" data-key="p8-1"><span>Backend FastAPI + PostgreSQL + migracje + auth/RBAC.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p8-2"><span>Frontend React/TypeScript lub dobry panel administracyjny.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p8-3"><span>Docker + CI/CD + środowisko cloud.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p8-4"><span>Terraform dla najważniejszej infrastruktury.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p8-5"><span>Monitoring/logging, backup, healthcheck, dokumentacja architektury.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p8-6"><span>Testy backendu i krytycznych ścieżek użytkownika.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p8-7"><span>README: setup, architektura, decyzje, screenshoty, demo.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p8-8"><span>CV PL/EN + LinkedIn + uporządkowany GitHub.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p8-9"><span>Przerobione pytania: Python, SQL, HTTP, Docker, Git, Linux, cloud.</span></li>
+            <li class="checkitem"><input type="checkbox" data-key="p8-10"><span>Rozpoczęte aplikowanie 2–4 miesiące przed przeprowadzką.</span></li>
+          </ul>
+          <div class="dod"><b>Definition of Done:</b> potrafisz zrobić 20–30 minutowe techniczne demo projektu i odpowiedzieć: „dlaczego tak?”, „co byś zmienił przy 10× ruchu?” oraz „jak diagnozujesz awarię?”.</div>
+        </div>
+        <div class="group">
+          <h4>Rekrutacja</h4>
+          <div class="warn">
+            <b>Nie czekaj na „100% gotowości”.</b><br>
+            Gdy spełniasz ~60–70% wymagań sensownej oferty junior/junior+ — aplikuj.
+            Rekrutacja sama pokaże luki szybciej niż kolejny miesiąc kursów.
+          </div>
+          <a class="resource" href="https://roadmap.sh/backend" target="_blank">roadmap.sh — Backend<span>Na końcu użyj jako audytu braków, nie jako planu do nauki wszystkiego.</span></a>
+          <a class="resource" href="https://roadmap.sh/devops" target="_blank">roadmap.sh — DevOps<span>Sprawdź, czy znasz fundamenty narzędzi i pojęć.</span></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="system" class="section">
+    <h2>Jak się uczyć, żeby to zostało w głowie</h2>
+    <div class="grid">
+      <div class="card span6">
+        <h3 style="margin-top:0">Model 20 / 60 / 20</h3>
+        <table>
+          <tr><th>Czas</th><th>Co robisz</th></tr>
+          <tr><td><b>20%</b></td><td>Dokumentacja, kurs, teoria, notatki.</td></tr>
+          <tr><td><b>60%</b></td><td>Pisanie własnego kodu i rozwój projektu.</td></tr>
+          <tr><td><b>20%</b></td><td>Debugowanie, testy, refactor, powtórka bez materiałów.</td></tr>
+        </table>
+        <p class="note">Jeśli przez tydzień głównie oglądałeś filmy, prawdopodobnie za mało programowałeś.</p>
+      </div>
+      <div class="card span6">
+        <h3 style="margin-top:0">Przykładowy tydzień</h3>
+        <div class="timeline">
+          <div class="trow"><div class="tmonth">Poniedziałek</div><div class="tcontent">60–75 min nowego materiału + 20 min ćwiczeń.</div></div>
+          <div class="trow"><div class="tmonth">Wtorek</div><div class="tcontent">90 min implementacji funkcji w projekcie.</div></div>
+          <div class="trow"><div class="tmonth">Czwartek</div><div class="tcontent">60–90 min projektu + testy/debugowanie.</div></div>
+          <div class="trow"><div class="tmonth">Weekend</div><div class="tcontent">2–3 h większego zadania, deploymentu lub refactoru.</div></div>
+        </div>
+      </div>
+
+      <div class="card span12">
+        <h3 style="margin-top:0">Zasady, które przyspieszą naukę</h3>
+        <table>
+          <tr><th>Zasada</th><th>Jak ją stosować</th></tr>
+          <tr><td>Najpierw spróbuj sam</td><td>Daj sobie 15–30 minut na problem zanim poprosisz AI lub wyszukiwarkę o rozwiązanie.</td></tr>
+          <tr><td>AI jako mentor, nie autopilot</td><td>Proś o wskazówkę, review, test cases i wyjaśnienie błędu. Nie kopiuj całej implementacji bez zrozumienia.</td></tr>
+          <tr><td>Pisz z pamięci</td><td>Po tutorialu zamknij stronę i odtwórz funkcję/endpoint od zera.</td></tr>
+          <tr><td>Każdy etap kończy projekt</td><td>Bez działającego artefaktu nie uznawaj etapu za skończony.</td></tr>
+          <tr><td>Commituj małe zmiany</td><td>Git ma dokumentować tok pracy. Unikaj commitów typu <code>everything</code>.</td></tr>
+          <tr><td>Dokumentacja &gt; losowe filmiki</td><td>Film może wprowadzić. Oficjalna dokumentacja powinna zostać główną referencją.</td></tr>
+          <tr><td>Angielski techniczny codziennie</td><td>Czytaj dokumentację po angielsku. To naturalnie przygotuje Cię do pracy i rekrutacji.</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="section">
+    <h2>Portfolio, które ma sens na rozmowie</h2>
+    <p class="sectionintro">Zamiast kilku losowych aplikacji zrób 2–3 projekty pokazujące rosnący poziom odpowiedzialności.</p>
+    <div class="grid">
+      <div class="card span4">
+        <div class="eyebrow">Projekt 1</div>
+        <h3>IT Asset / Helpdesk API</h3>
+        <p class="small">Python + FastAPI + PostgreSQL + auth + role + testy.</p>
+        <p>Pokazuje backend, model danych, API, bezpieczeństwo i jakość kodu.</p>
+      </div>
+      <div class="card span4">
+        <div class="eyebrow">Projekt 2</div>
+        <h3>Cloud Deployment Lab</h3>
+        <p class="small">Docker + GitHub Actions + Azure + monitoring.</p>
+        <p>Pokazuje, że aplikację potrafisz nie tylko napisać, ale też wdrożyć i utrzymywać.</p>
+      </div>
+      <div class="card span4">
+        <div class="eyebrow">Projekt 3</div>
+        <h3>Operations Dashboard</h3>
+        <p class="small">React/TypeScript + API + Terraform + opcjonalnie Kubernetes.</p>
+        <p>Kończy historię pełnym systemem: UI → API → baza → infrastruktura → monitoring.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:16px">
+      <b>Co powinno być w każdym dobrym repo:</b> czytelny README, diagram architektury,
+      instrukcja uruchomienia, testy, przykładowe dane, plik <code>.env.example</code>,
+      opis decyzji technicznych i lista znanych ograniczeń. To daje rekruterowi materiał do rozmowy.
+    </div>
+  </section>
+
+  <section id="praca" class="section">
+    <h2>Przygotowanie do rynku pracy w Polsce</h2>
+    <div class="grid">
+      <div class="card span7">
+        <h3 style="margin-top:0">Od ~18 miesiąca rób audyt ofert</h3>
+        <p>Raz na 4–6 tygodni przejrzyj 30–50 ofert dla ról, które Cię interesują. Zapisuj technologie i policz częstotliwość.</p>
+        <table>
+          <tr><th>Kolumna</th><th>Przykład</th></tr>
+          <tr><td>Rola</td><td>Junior Backend / Python / DevOps</td></tr>
+          <tr><td>Must-have</td><td>Python, SQL, Docker</td></tr>
+          <tr><td>Nice-to-have</td><td>Azure, Terraform</td></tr>
+          <tr><td>Brakuje mi</td><td>Redis, observability</td></tr>
+          <tr><td>Powtarza się?</td><td>12 / 40 ofert</td></tr>
+        </table>
+        <p class="note">Jeśli jakaś technologia występuje w 30–40% Twoich realnych ofert — dopiero wtedy rozważ dodanie jej do planu.</p>
+      </div>
+      <div class="card span5">
+        <h3 style="margin-top:0">Nie ucz się teraz wszystkiego</h3>
+        <p class="priority1"><b>Priorytet 1:</b> Python, SQL, Git, Linux, HTTP, PostgreSQL, FastAPI, Docker.</p>
+        <p class="priority2"><b>Priorytet 2:</b> testy, CI/CD, Azure, Terraform, Kubernetes basics.</p>
+        <p class="priority3"><b>Priorytet 3:</b> TypeScript/React, Redis, observability.</p>
+        <p class="small">Kafka, mikroserwisy, service mesh, zaawansowany Kubernetes i skomplikowane wzorce architektoniczne zostaw, dopóki projekt naprawdę ich nie potrzebuje.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="zasoby" class="section">
+    <h2>Biblioteka źródeł</h2>
+    <p class="sectionintro">Zachowaj tę sekcję jako startową listę. Oficjalna dokumentacja ma pierwszeństwo przed materiałem z YouTube sprzed kilku lat.</p>
+    <div class="grid">
+      <div class="card span6">
+        <h3 style="margin-top:0">Backend / dane</h3>
+        <a class="resource" href="https://docs.python.org/3/" target="_blank">Python Documentation</a>
+        <a class="resource" href="https://exercism.org/tracks/python" target="_blank">Exercism Python</a>
+        <a class="resource" href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank">PostgreSQL Tutorial</a>
+        <a class="resource" href="https://sqlbolt.com/" target="_blank">SQLBolt</a>
+        <a class="resource" href="https://fastapi.tiangolo.com/tutorial/" target="_blank">FastAPI Tutorial</a>
+        <a class="resource" href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank">pytest</a>
+      </div>
+      <div class="card span6">
+        <h3 style="margin-top:0">Cloud / DevOps / frontend</h3>
+        <a class="resource" href="https://git-scm.com/book/en/v2" target="_blank">Pro Git</a>
+        <a class="resource" href="https://docs.docker.com/get-started/" target="_blank">Docker Get Started</a>
+        <a class="resource" href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank">GitHub Actions</a>
+        <a class="resource" href="https://learn.microsoft.com/en-us/training/azure/" target="_blank">Microsoft Learn Azure</a>
+        <a class="resource" href="https://developer.hashicorp.com/terraform/tutorials" target="_blank">Terraform Tutorials</a>
+        <a class="resource" href="https://kubernetes.io/docs/tutorials/kubernetes-basics/" target="_blank">Kubernetes Basics</a>
+        <a class="resource" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" target="_blank">MDN JavaScript</a>
+        <a class="resource" href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank">TypeScript Handbook</a>
+        <a class="resource" href="https://react.dev/learn" target="_blank">React Learn</a>
+        <a class="resource" href="https://fullstackopen.com/en/" target="_blank">Full Stack Open</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Jedno zdanie, które ma sterować tym planem</h2>
+    <div class="card">
+      <p style="font-size:22px;margin:0;letter-spacing:-.01em">
+        <b>Nie ucz się technologii po to, żeby ją znać — ucz się jej wtedy, gdy pozwala Ci rozwiązać kolejny problem w działającym projekcie.</b>
+      </p>
+    </div>
+  </section>
+
+  <div class="footer">
+    Roadmap v1 · przygotowany pod 24‑miesięczny horyzont. Technologie i rynek zmieniają się, dlatego od 18. miesiąca regularnie weryfikuj plan na podstawie realnych ofert pracy w Polsce.
+  </div>
+</main>
+
+<script>
+const boxes=[...document.querySelectorAll('input[type="checkbox"][data-key]')];
+const KEY='pl-it-roadmap-2026-2028';
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+
+function update(){
+  boxes.forEach(b=>{
+    b.checked=!!state[b.dataset.key];
+    b.closest('.checkitem')?.classList.toggle('done',b.checked);
+  });
+  const done=boxes.filter(b=>b.checked).length;
+  const total=boxes.length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('doneCount').textContent=done;
+  document.getElementById('allCount').textContent=total;
+  document.getElementById('ringText').textContent=pct+'%';
+  document.getElementById('mainBar').style.width=pct+'%';
+  document.getElementById('ring').style.background=`conic-gradient(var(--accent2) ${pct*3.6}deg, #222631 0)`;
+  localStorage.setItem(KEY,JSON.stringify(state));
+}
+boxes.forEach(b=>b.addEventListener('change',()=>{state[b.dataset.key]=b.checked;update()}));
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(confirm('Na pewno wyzerować cały postęp?')){state={};update()}
+});
+update();
+</script>
+</body>
+</html>
